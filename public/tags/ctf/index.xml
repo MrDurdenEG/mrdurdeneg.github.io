@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>CTF on MrDurdenEG</title>
+    <link>http://localhost:1313/tags/ctf/</link>
+    <description>Recent content in CTF on MrDurdenEG</description>
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 24 Mar 2026 12:00:00 +0200</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/ctf/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>CAT CTF 26: Entry Level Web Writeups</title>
+      <link>http://localhost:1313/posts/post1/</link>
+      <pubDate>Tue, 24 Mar 2026 12:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/posts/post1/</guid>
+      <description>Writeups for the entry-level web challenges from CAT CTF 26, featuring LFI to SSTI chains, HTTP method manipulation, and exploiting pearcmd.php for RCE.</description>
+    </item>
+  </channel>
+</rss>

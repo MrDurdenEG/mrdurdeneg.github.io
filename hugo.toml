@@ -1,0 +1,52 @@
+baseURL = "https://mrdurdeneg.github.io/"
+title = "MrDurdenEG"
+theme = "PaperMod"
+paginate = 5
+
+# Enable taxonomies for organizing writeups
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[params]
+  env = "production"
+  description = "Offensive security, CTF writeups, and bug bounty research."
+  author = "Tyler"
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowCodeCopyButtons = true
+  defaultTheme = "auto" # Allows the user's system preference to dictate dark/light mode
+  ShowToc = true        # Automatically enables a Table of Contents for longer posts
+
+  [params.homeInfoParams]
+    Title = "Welcome to the Terminal_"
+    Content = "Hi, I'm yousef elnagar. I'm a security researcher, penetration tester, and CTF player. This space is dedicated to my writeups on web exploitation and blogs"
+
+  # Social icons displayed on the homepage
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/MrDurdenEG"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/yousef-elnagar6/"
+  [[params.socialIcons]]
+    name = "Meduim"
+    url = "https://medium.com/@mrdurdeneg"
+
+# Top navigation menu
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Writeups"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "categories"
+    name = "Categories"
+    url = "/categories/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 30
