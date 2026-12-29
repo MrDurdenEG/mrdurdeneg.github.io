@@ -1,0 +1,6 @@
+<article class="post-card">
+  <div class="post-card-meta"><span class="post-kind">{{ index (.Params.categories | default (slice "Field notes")) 0 }}</span><span class="meta-separator">/</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time><span class="reading-time">{{ .ReadingTime }} min read</span></div>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ .Summary | plainify }}</p>
+  <div class="post-card-bottom"><div class="tag-list">{{ range first 4 (.GetTerms "tags") }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div><a class="read-link" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">Read writeup {{ partial "icon.html" "arrow" }}</a></div>
+</article>

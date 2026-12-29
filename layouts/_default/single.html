@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ if eq .Section "posts" }}
+<div class="reading-progress" aria-hidden="true"><div></div></div>
+<article class="container article-shell">
+  <div class="breadcrumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span><a href="{{ "posts/" | relURL }}">Writeups</a><span>/</span><span>Field note</span></div>
+  <header class="article-header"><div class="eyebrow"><span class="status-dot"></span>{{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div><h1>{{ .Title }}</h1><p class="article-deck">{{ .Summary | plainify }}</p><div class="article-meta"><span class="author-avatar" aria-hidden="true">d_</span><span>{{ .Params.author | default site.Params.author }}</span><span class="meta-separator">/</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time><span class="meta-separator">/</span><span>{{ .ReadingTime }} min read</span></div><div class="tag-list">{{ range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div></header>
+  <div class="article-layout">
+    {{ if and (ne .Params.ShowToc false) (gt (len .Fragments.Headings) 0) }}<aside class="article-sidebar"><details class="toc" open><summary>IN THIS WRITEUP <span aria-hidden="true">−</span></summary>{{ .TableOfContents }}<a class="toc-back" href="#main">Back to top ↑</a></details></aside>{{ end }}
+    <div class="article-main"><div class="prose" id="article-content">{{ .Content }}</div><div class="article-end"><span class="end-mark" aria-hidden="true">[ EOF ]</span><h2>That's the writeup.</h2><p>Thanks for following the trail. More notes, more rabbit holes.</p><div class="article-end-links"><a class="button button-primary" href="{{ "posts/" | relURL }}">All writeups {{ partial "icon.html" "arrow" }}</a><a class="text-link" href="{{ site.Params.github }}">Find me on GitHub {{ partial "icon.html" "external" }}</a></div></div>{{ with .NextInSection }}<a class="post-neighbor" href="{{ .RelPermalink }}"><span class="eyebrow">NEWER WRITEUP</span><strong>{{ .Title }} →</strong></a>{{ end }}{{ with .PrevInSection }}<a class="post-neighbor" href="{{ .RelPermalink }}"><span class="eyebrow">OLDER WRITEUP</span><strong>{{ .Title }} →</strong></a>{{ end }}</div>
+  </div>
+</article>
+{{ else }}
+<article class="container standard-page"><div class="breadcrumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span><span>{{ .Title }}</span></div><header class="page-heading"><span class="eyebrow section-index">BEHIND THE NOTES</span><h1>{{ .Title }}<span class="title-period">.</span></h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header><div class="prose">{{ .Content }}</div></article>
+{{ end }}
+{{ end }}
