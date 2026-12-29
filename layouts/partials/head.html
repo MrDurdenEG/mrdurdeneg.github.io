@@ -8,7 +8,7 @@
 <meta name="author" content="{{ .Params.author | default site.Params.author }}">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#101412">
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ .Params.canonical_url | default .Permalink }}">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} RSS" href="{{ "index.xml" | relURL }}">
 <meta property="og:site_name" content="{{ site.Title }}">

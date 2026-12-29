@@ -147,7 +147,7 @@ try {
 
   await navigate('/posts/post1/');
   await waitFor(`document.querySelectorAll('.copy-button').length>0`);
-  assert.equal(await evaluate(`document.querySelectorAll('.prose img').length`), 26);
+  assert.equal(await evaluate(`document.querySelectorAll('.prose img').length`), 29);
   assert.equal(await evaluate(`document.querySelectorAll('.toc nav a').length`), 3);
   await noOverflow('desktop article');
   await screenshot('desktop-article.png');
