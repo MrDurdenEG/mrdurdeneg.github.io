@@ -1,0 +1,4 @@
+{{ $destination := .Destination }}
+{{ $alt := .PlainText }}
+{{ if eq $alt "Press enter or click to view image in full size" }}{{ $alt = printf "Challenge screenshot from %s" .Page.Title }}{{ end }}
+<a class="article-image-link" href="{{ $destination | safeURL }}" target="_blank" rel="noopener" aria-label="Open article screenshot in a new tab"><img src="{{ $destination | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async"{{ if hasPrefix $destination "/images/" }}{{ $file := printf "static%s" $destination }}{{ if fileExists $file }}{{ $config := images.Config $file }} width="{{ $config.Width }}" height="{{ $config.Height }}"{{ end }}{{ end }}{{ with .Title }} title="{{ . }}"{{ end }}></a>

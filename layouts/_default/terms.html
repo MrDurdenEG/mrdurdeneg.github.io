@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="container archive-page">
+  <div class="breadcrumbs"><a href="{{ site.Home.RelPermalink }}">Home</a><span>/</span><span>{{ .Title }}</span></div>
+  <header class="page-heading"><span class="eyebrow section-index">CONNECT THE DOTS</span><h1>{{ if eq .Data.Plural "tags" }}Every rabbit hole{{ else }}The collections{{ end }}<span class="title-period">.</span></h1><p>Browse the notebook by {{ if eq .Data.Plural "tags" }}technique, technology, and topic{{ else }}category{{ end }}.</p></header>
+  <div class="terms-grid">{{ range .Data.Terms.Alphabetical }}<a class="term-card" href="{{ .Page.RelPermalink }}"><span class="eyebrow">{{ .Count }} {{ if eq .Count 1 }}WRITEUP{{ else }}WRITEUPS{{ end }}</span><h2>{{ .Page.LinkTitle }}</h2><span class="term-arrow">{{ partial "icon.html" "external" }}</span></a>{{ else }}<p>Topics will appear as new writeups are published.</p>{{ end }}</div>
+</div>
+{{ end }}
