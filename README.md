@@ -42,4 +42,4 @@ Add your title, summary, tags, and categories to the front matter, then change `
 
 The default theme is dark; readers can choose light and their preference is saved locally. Search loads the local `index.json` only when opened. Search supports `/` and `Ctrl/Cmd+K`; `Escape` closes the dialog. All article content, navigation, topic pages, and RSS remain usable with JavaScript disabled.
 
-Existing article URLs and screenshots are preserved. The writeup's existing author credit, Tyler, is retained; new content defaults to Yousef Elnagar. Review the new About-page wording before publishing.
+Existing article URLs are preserved. The CAT CTF 26 article uses the supplied replacement text, its author credit (0x7yl3r), and all 29 images. Its canonical URL credits the original Medium article; the blog's post remains at `/posts/post1/`. New content defaults to Yousef Elnagar. The About page can be edited in `content/about.md`.
