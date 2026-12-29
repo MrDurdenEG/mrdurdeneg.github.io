@@ -156,8 +156,7 @@ try {
   await waitFor(`document.querySelector('.copy-button').textContent.includes('Copied')`);
   assert.equal(await evaluate(`navigator.clipboard.readText()`), expectedCode);
   await evaluate(`document.querySelectorAll('.prose h2')[1].scrollIntoView()`);
-  await pause(750);
-  assert.ok(await evaluate(`document.querySelector('.toc a.active').hash===('#'+document.querySelectorAll('.prose h2')[1].id)`));
+  await waitFor(`document.querySelector('.toc a.active')?.hash===('#'+document.querySelectorAll('.prose h2')[1].id)`);
   assert.notEqual(await evaluate(`document.querySelector('.reading-progress>div').style.transform`), 'scaleX(0)');
   report.push('Article screenshots, code copying, active table of contents, and reading progress work.');
 
