@@ -80,9 +80,9 @@
     }
   }
 
-  function openSearch() {
+  function openSearch(event) {
     if (!dialog || dialog.open) return;
-    searchOpener = document.activeElement;
+    searchOpener = event?.currentTarget instanceof HTMLElement ? event.currentTarget : document.activeElement;
     dialog.showModal();
     document.body.classList.add('search-open');
     input.focus();
