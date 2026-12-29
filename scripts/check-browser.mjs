@@ -132,7 +132,7 @@ try {
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await waitFor(`!document.getElementById('search-dialog').open`);
-  assert.equal(await evaluate(`document.activeElement.hasAttribute('data-search-open')`), true);
+  await waitFor(`document.activeElement.hasAttribute('data-search-open')`);
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: '/', code: 'Slash', windowsVirtualKeyCode: 191 });
   await waitFor(`document.getElementById('search-dialog').open`);
   await evaluate(`document.getElementById('search-dialog').close()`);
