@@ -25,7 +25,7 @@ const candidates = [process.env.CHROME_BIN, '/usr/bin/google-chrome', '/usr/bin/
 const executable = candidates.find(candidate => candidate && existsSync(candidate));
 if (!executable) { server.close(); throw new Error('Chrome not found. Set CHROME_BIN to its executable path.'); }
 await mkdir(preview, { recursive: true });
-const profile = await mkdtemp(path.join(preview, 'chrome-profile-'));
+const profile = await mkdtemp(path.join(path.dirname(preview), 'chrome-profile-'));
 const chrome = spawn(executable, [
   '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
   '--disable-extensions', '--disable-background-networking', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0',
@@ -101,6 +101,7 @@ try {
     } else if (message.method === 'Runtime.exceptionThrown') consoleErrors.push(message.params.exceptionDetails.text);
   });
   await send('Page.enable');
+  await send('Page.bringToFront');
   await send('Runtime.enable');
   await send('Browser.grantPermissions', { origin: baseURL, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'] });
   await size(1440, 1060);

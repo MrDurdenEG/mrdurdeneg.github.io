@@ -101,6 +101,11 @@
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
   document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && dialog?.open) {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
     const editing = event.target instanceof Element && (event.target.matches('input,textarea,select') || event.target.isContentEditable);
     const slash = event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !editing;
     const commandK = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
